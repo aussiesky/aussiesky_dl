@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+<!-- Image Configuration - Must be first -->
+<script>
+window.IMAGE_CONFIG = {
+  MOBILE: 'https://raw.githubusercontent.com/bextussusa/images/main/skycrown/mob.png',
+  DESKTOP: 'https://raw.githubusercontent.com/bextussusa/images/main/skycrown/lap.png'
+};
+</script>
+
 <!-- CRITICAL: Preload hero images for different devices -->
-<link rel="preload" as="image" href="https://github.com/bextussusa/images/blob/main/skycrown/lap.png?raw=true" media="(min-width: 1200px)" fetchpriority="high">
-<link rel="preload" as="image" href="https://github.com/bextussusa/images/blob/main/skycrown/mob.png?raw=true" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 1200px)" fetchpriority="high" id="preload-desktop">
+<link rel="preload" as="image" media="(max-width: 768px)" fetchpriority="high" id="preload-mobile">
+
+<script>
+document.getElementById('preload-desktop').href = window.IMAGE_CONFIG.DESKTOP;
+document.getElementById('preload-mobile').href = window.IMAGE_CONFIG.MOBILE;
+</script>
 
 <!-- DNS prefetch for external domains -->
 <link rel="dns-prefetch" href="https://github.com">
@@ -198,7 +211,6 @@
   /* Extra small devices (phones, portrait, 320px - 480px) */
   @media (max-width: 480px) {
     .hero::before {
-      background-image: url('https://github.com/bextussusa/images/blob/main/skycrown/mob.png?raw=true');
       background-position: center 0;
       background-size: cover;
     }
@@ -207,7 +219,6 @@
   /* Small devices (phones, landscape, 481px - 768px) */
   @media (min-width: 481px) and (max-width: 768px) {
     .hero::before {
-      background-image: url('https://github.com/bextussusa/images/blob/main/skycrown/mob.png?raw=true');
       background-position: center 0;
       background-size: cover;
     }
@@ -216,7 +227,6 @@
   /* Medium devices (tablets, 769px - 1024px) */
   @media (min-width: 769px) and (max-width: 1024px) {
     .hero::before {
-      background-image: url('https://github.com/bextussusa/images/blob/main/skycrown/lap.png?raw=true');
       background-position: center 0;
       background-size: cover;
     }
@@ -225,7 +235,6 @@
   /* Large devices (laptops, 1025px - 1440px) */
   @media (min-width: 1025px) and (max-width: 1440px) {
     .hero::before {
-      background-image: url('https://github.com/bextussusa/images/blob/main/skycrown/lap.png?raw=true');
       background-position: center 0;
       background-size: cover;
     }
@@ -234,7 +243,6 @@
   /* Extra large devices (desktops, 1441px - 1920px) */
   @media (min-width: 1441px) and (max-width: 1920px) {
     .hero::before {
-      background-image: url('https://github.com/bextussusa/images/blob/main/skycrown/lap.png?raw=true');
       background-position: center 0;
       background-size: cover;
     }
@@ -243,7 +251,6 @@
   /* Ultra wide devices (2K, 4K, 1921px+) */
   @media (min-width: 1921px) {
     .hero::before {
-      background-image: url('https://github.com/bextussusa/images/blob/main/skycrown/lap.png?raw=true');
       background-position: center 0;
       background-size: contain;
       background-color: #0b1220;
@@ -408,6 +415,46 @@
   }
 </style>
 
+<!-- Apply background images using IMAGE_CONFIG -->
+<script>
+(function() {
+  const style = document.createElement('style');
+  style.textContent = `
+    @media (max-width: 480px) {
+      .hero::before {
+        background-image: url('${window.IMAGE_CONFIG.MOBILE}');
+      }
+    }
+    @media (min-width: 481px) and (max-width: 768px) {
+      .hero::before {
+        background-image: url('${window.IMAGE_CONFIG.MOBILE}');
+      }
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .hero::before {
+        background-image: url('${window.IMAGE_CONFIG.DESKTOP}');
+      }
+    }
+    @media (min-width: 1025px) and (max-width: 1440px) {
+      .hero::before {
+        background-image: url('${window.IMAGE_CONFIG.DESKTOP}');
+      }
+    }
+    @media (min-width: 1441px) and (max-width: 1920px) {
+      .hero::before {
+        background-image: url('${window.IMAGE_CONFIG.DESKTOP}');
+      }
+    }
+    @media (min-width: 1921px) {
+      .hero::before {
+        background-image: url('${window.IMAGE_CONFIG.DESKTOP}');
+      }
+    }
+  `;
+  document.head.appendChild(style);
+})();
+</script>
+
 <!-- Immediate execution script for fastest image loading -->
 <script>
 (function() {
@@ -416,9 +463,9 @@
   
   // Select image based on device width
   if (width <= 768) {
-    imageUrl = 'https://github.com/bextussusa/images/blob/main/skycrown/mob.png?raw=true';
+    imageUrl = window.IMAGE_CONFIG.MOBILE;
   } else {
-    imageUrl = 'https://github.com/bextussusa/images/blob/main/skycrown/lap.png?raw=true';
+    imageUrl = window.IMAGE_CONFIG.DESKTOP;
   }
   
   const img = new Image();
